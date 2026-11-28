@@ -1,4 +1,11 @@
 (() => {
+  if (!document.querySelector('link[rel~="icon"]')) {
+    const icon = document.createElement('link');
+    icon.rel = 'icon';
+    icon.type = 'image/png';
+    icon.href = new URL('assets/housing-icon.png', document.currentScript.src).href;
+    document.head.appendChild(icon);
+  }
   // Interactive forms already have their own group control.
   const controllers = new Map();
   const initialized = new WeakSet();
