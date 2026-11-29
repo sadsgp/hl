@@ -47,6 +47,8 @@ input,select,textarea{font-size:14px}.upload input{font-size:14px}
 
 /* Keep recipient actions aligned with their own fields. */
 .upload .recipient-row.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;align-items:end;gap:12px;margin-top:12px}
+.actions.left-case-actions{direction:rtl;flex-direction:row;justify-content:flex-end;gap:12px}.actions .btn.save-later{background:#1d4ed8;border-color:#1d4ed8;color:white}.executive-actions .btn.evidence-return{background:#92400e;border-color:#92400e;color:white}
+.shahkar-person{margin-block:12px;padding:12px;border:1px solid #cbd5e1;border-radius:8px}.shahkar-person .btn.verify-person{background:#155e75;color:white}.shahkar-person output{margin-inline:10px}
 .upload .recipient-row > label{margin:0}
 .upload .recipient-row .recipient-remove{justify-self:start;width:auto;min-height:36px;margin-bottom:6px;padding:4px 14px;color:#b91c1c;background:#fff;border:1px solid #fecaca}
 .upload .recipient-row .recipient-remove:hover{background:#fef2f2}

@@ -274,17 +274,6 @@
               circle.style.setProperty('stroke', '#991b1b', 'important');
             }
           }
-          if (element.id === 'Note_HR_Responsibility') {
-            const visual = registry.getGraphics(element).querySelector('.djs-visual');
-            visual.querySelectorAll('text').forEach(t => t.remove());
-            const box = document.createElementNS('http://www.w3.org/2000/svg', 'foreignObject');
-            box.setAttribute('x', '10'); box.setAttribute('y', '0');
-            box.setAttribute('width', String(element.width - 20)); box.setAttribute('height', String(element.height));
-            const note = document.createElementNS('http://www.w3.org/1999/xhtml', 'div');
-            note.dir = 'rtl'; note.style.cssText = 'display:grid;align-content:center;height:100%;text-align:center;font:700 18px/1.55 BpmnVazir,sans-serif;color:#172d43';
-            note.textContent = element.businessObject.text;
-            box.appendChild(note); visual.appendChild(box);
-          }
           if (!isTask && !isLabel) return;
           const graphics = registry.getGraphics(element);
           if (isTask) {

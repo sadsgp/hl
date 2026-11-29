@@ -1,0 +1,22 @@
+/* A single decorative sweep on entry, independent of hover and focus. */
+@media (prefers-reduced-motion: no-preference) {
+  .house-mark {
+    position: relative;
+    overflow: hidden;
+  }
+  .house-mark::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(110deg, transparent 40%, rgba(255,255,255,.64) 50%, transparent 60%) 100% 0 / 320% 100% no-repeat;
+    animation: entry-glint 850ms ease-in-out 120ms 1 both;
+  }
+  .entry-shine .landing-tab-list .project-link { animation: card-nudge 360ms ease-in-out 1; }
+  @keyframes card-nudge { 0%,100% { translate:0 0; } 45% { translate:0 -2px; } }
+  @keyframes entry-glint {
+    from { background-position: 100% 0; }
+    to { background-position: 0% 0; }
+  }
+}

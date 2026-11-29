@@ -27,5 +27,5 @@
     document.title = title + ' | تسهیلات مسکن';
   }
   render();
-  window.addEventListener('hashchange', render);
+  window.addEventListener('hashchange', () => { if (legacy[location.hash.slice(1)]) render(); });
 })();

@@ -17,6 +17,7 @@ const behkoFixtures={
  '10991':{nationalId:'0000000004',mobile:'09120000004',hireDate:'۱۳۹۹/۰۸/۰۱',maritalStatus:'متأهل',children:0},
  '20421':{nationalId:'0000000005',mobile:'09120000005',hireDate:'۱۴۰۰/۰۸/۰۱',maritalStatus:'متأهل',children:3},
  '30015':{nationalId:'0000000006',mobile:'09120000006',hireDate:'۱۳۹۷/۰۶/۰۱',maritalStatus:'مجرد',children:0},
+ '10430':{nationalId:'0000000008',mobile:'09120000008',hireDate:'۱۳۹۰/۰۹/۰۸',maritalStatus:'متأهل',children:1},
  '10429':{nationalId:'0000000007',mobile:'09120000007',hireDate:'۱۳۸۹/۰۷/۰۱',maritalStatus:'متأهل',children:1}
 };
 const registryStatuses=['استعلام منفی سامانه ثبت من، فاقد مسکن و مالکیت خودم و همسر','استعلام مثبت سامانه ثبت من','نیاز به بررسی بیشتر دارد'];
@@ -91,7 +92,7 @@ function updateApplicationDetail(key,input){
  current.applicationDetails[key]=value;
  if(key==='registryOwnership'){
   if(!registryNeedsNotes(value))delete current.applicationDetails.registryOwnershipExplanation;
-  if(['draft','unknown'].includes(current.state)&&current.checked){current.eligible=initialEligibility(current);renderForm();document.getElementById('detail-registryOwnership')?.focus();return;}
+  if(['draft','unknown'].includes(current.state)&&current.checked){current.checked=false;current.eligible=false;delete current.checkedAt;renderForm();toast('نتیجه ثبت من تغییر کرد؛ استعلام‌ها را دوباره اجرا کنید.');document.getElementById('detail-registryOwnership')?.focus();return;}
   const container=document.getElementById('registryOwnershipExplanation');if(container)container.innerHTML=registryExplanation(current,true);
  }
  if(key==='familyOwnership'){

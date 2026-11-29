@@ -3,6 +3,7 @@ function decisionTimelineEntries(r,includeFiles=true){
  const entries=[];
  const add=(at,role,text,name,html='')=>{if(!text&&!html)return;entries.push({at:at||0,role,text:text||'',html,name:historyActorName(r,{actor:role,actorName:name||(r.history||[]).find(x=>x.actor===role&&x.actorName&&x.actorName!=='[پنهان]')?.actorName})||'نام ثبت‌کننده ثبت نشده است'});};
  const admin=roleInfo.admin[0],hr=roleInfo.hr[0],executive=roleInfo.executive[0];
+ for(const d of r.gateDecisions||[])add(d.at,roleInfo.officer[0],(d.allow?'مجوز شروع گردش پس از عدم احراز':'رد شروع گردش و ختم پرونده')+'\nنظر: '+d.opinion,d.by,includeFiles&&d.files?.length?workflowFileRows(d.files,'',false):'');
  if(r.initialApplicantAt)add(r.initialApplicantAt,'متقاضی','تأیید اطلاعات اولیه با کد نمایشی',r.person?.name);
  for(const x of r.exceptionActions||[])add(x.at,x.by,({forward:'ارجاع استثنایی به مقام اجرایی',refer:'ارجاع استثنایی به مدیر سرمایه انسانی',continue:'مجوز ادامه بررسی استثنایی',close:'بستن درخواست استثنایی'}[x.action]||x.action)+'\nنظر: '+x.opinion,x.name);
  if(r.exceptionWorkgroupOpinion)add(r.exceptionWorkgroupAt,hr,'نظر کارگروه درباره درخواست غیرمشمول:\n'+r.exceptionWorkgroupOpinion);

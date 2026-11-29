@@ -28,6 +28,10 @@
  }
  const number=new Intl.NumberFormat('fa-IR');
  const date=new Intl.DateTimeFormat('fa-IR',{dateStyle:'short',timeStyle:'short'});
+ function applicantLabel(person){
+  const code=String(person?.id??'').trim().replace(/[0-9٠-٩]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d.charCodeAt(0)-(d<='9'?48:1632)]);
+  return [person?.name,code].filter(Boolean).join('-');
+ }
  function show(rows){
   if(!rows.length){body.textContent='در این کارتابل پرونده‌ای برای گزارش وجود ندارد.';return;}
   const count=document.createElement('p');
@@ -40,7 +44,7 @@
   const tbody=table.createTBody();
   for(const r of rows){
    const tr=tbody.insertRow(), at=lastUpdate(r);
-   for(const value of [r.id,r.person?.name,r.person?.place?.split('/')[0].trim(),r.type,titles[r.state],caseActor(r),at?date.format(at):null])tr.insertCell().textContent=value||'—';
+   for(const value of [r.id,applicantLabel(r.person),r.person?.place?.split('/')[0].trim(),r.type,titles[r.state],caseActor(r),at?date.format(at):null])tr.insertCell().textContent=value||'—';
    const route=document.createElement('button');route.type='button';route.className='btn mini report-route-button';route.textContent='مسیر گردش';route.setAttribute('aria-haspopup','dialog');route.onclick=()=>showCaseRoute(r,true);tr.insertCell().append(route);
   }
   const scroll=document.createElement('div');scroll.className='facility-report-table';scroll.tabIndex=0;scroll.setAttribute('aria-label','جدول پرونده‌ها');scroll.append(table);
