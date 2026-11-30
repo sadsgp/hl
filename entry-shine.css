@@ -1,5 +1,12 @@
 /* A single decorative sweep on entry, independent of hover and focus. */
 @media (prefers-reduced-motion: no-preference) {
+  .credit-glint {
+    width: fit-content;
+    margin-inline: auto;
+    background: linear-gradient(110deg,#52657c 40%,#e5eaf0 50%,#52657c 60%) 100% 0 / 320% 100% no-repeat;
+    background-clip: text; -webkit-background-clip: text; color: transparent;
+    animation: entry-glint 850ms ease-in-out 120ms 1 both;
+  }
   .house-mark {
     position: relative;
     overflow: hidden;

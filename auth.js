@@ -40,6 +40,42 @@
       }
     });
   }
+  function setupPageChrome() {
+    if (!document.getElementById('housing-page-chrome')) {
+      const style = document.createElement('style');
+      style.id = 'housing-page-chrome';
+      style.textContent = `#logout-button{background:#c62828!important;color:white!important;border-color:#a51e1e!important}#logout-button:hover{background:#a51e1e!important}#logout-button:focus-visible{outline:3px solid #ef9a9a;outline-offset:3px}.shell>.project-credit{text-align:center;margin:40px 0 20px;padding:22px 16px;border-top:1px solid #cbd5e1;color:#334155;font-size:15px;font-weight:700;line-height:2;background:#f1f5f9;border-radius:0 0 16px 16px}.project-credit .release-line{font-size:11px;line-height:1.8;margin-top:8px;color:#64748b}`;
+      document.head.append(style);
+    }
+    const cardPages = new Set(['index.html','prototype.html','bpmn.html','erd.html','forms.html','fields.html','project-analysis.html','developer-analysis.html','quick-test.html','acceptance.html']);
+    const host = cardPages.has(location.pathname.split('/').pop() || 'index.html') && document.querySelector('body > main.landing');
+    if (host && !host.querySelector('footer.project-credit')) {
+      const footer = document.createElement('footer');
+      footer.className = 'project-credit';
+      footer.innerHTML = '<div dir="ltr" lang="en">Powered by Alireza Mokhtari | © 2026</div><div class="release-line" dir="rtl">آخرین به‌روزرسانی: نسخهٔ ۴۱۲ · <bdi dir="ltr">۱۴۰۵/۰۹/۰۹</bdi></div>';
+      host.append(footer);
+    }
+  }
+  function setupNavigation() {
+    setupPageChrome();
+    const aside = document.querySelector('aside');
+    const home = aside?.querySelector('a.nav[href="index.html"]');
+    if (home) aside.insertBefore(home, aside.querySelector('.nav'));
+    if (document.getElementById('logout-button')) return;
+    const button = document.createElement('button');
+    button.type = 'button'; button.id = 'logout-button'; button.textContent = 'خروج';
+    if (aside && home) {
+      button.className = 'nav'; aside.insertBefore(button, aside.querySelector('.sidefoot'));
+    } else {
+      const row = document.querySelector('.home-return-row') || document.querySelector('main') || document.body;
+      button.className = 'home-return-link'; button.style.cssText = 'cursor:pointer;margin-inline:8px;font:inherit;align-self:center';
+      const back = row.querySelector('.home-return-link');
+      if (back) back.after(button); else row.prepend(button);
+    }
+    button.addEventListener('click', function () {
+      sessionStorage.removeItem(authKey); sessionStorage.removeItem(accessKey); location.replace('start.html');
+    });
+  }
   function check() {
     let authenticated = false;
     let access = null;
@@ -59,8 +95,8 @@
     }
     applyVisibility(access);
     if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', function () { applyVisibility(access); }, { once: true });
-    }
+      document.addEventListener('DOMContentLoaded', function () { applyVisibility(access); setupNavigation(); }, { once: true });
+    } else setupNavigation();
     document.getElementById('auth-cloak')?.remove();
     document.documentElement.style.visibility = '';
   }

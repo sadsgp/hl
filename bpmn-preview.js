@@ -54,7 +54,7 @@
     };
     themePanel.appendChild(button);
   });
-  canvas.parentElement.insertBefore(themePanel, document.getElementById('bpmn-status'));
+  canvas.parentElement.insertBefore(themePanel, canvas.parentElement.querySelector('.bpmn-toolbar') || document.getElementById('bpmn-status'));
   applyTheme();
   const laneFills = {navy:'#e2e8f0', blue:'#eff6ff', orange:'#fff7ed', purple:'#f5f3ff', green:'#f0fdf4', teal:'#f0fdfa', rose:'#fff1f2', slate:'#edf0f3', amber:'#fff0c5', indigo:'#e5e7ff', olive:'#e9efcf', berry:'#f7ddef', coffee:'#efdfd4', white:'#ffffff'};
   const laneThemes = themes.map(([id,name]) => [id,name,laneFills[id]]);
