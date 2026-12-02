@@ -21,6 +21,26 @@
   let key;
   const outer = () => document.querySelector('dialog[open]');
   const sidebar = document.querySelector('body[data-role] > aside');
+  if (/^(prototype|admin|applicant|executive|hr|investigation|officer)\.html$/.test(location.pathname.split('/').pop())) {
+    const key = 'housing:interactive-prototype:display';
+    const css = document.createElement('style');
+    css.textContent = `html[data-prototype-mono] :is(body[data-role] > aside,.landing,.shell > main,.shell > header,.demo,.modalback,.toast,body > dialog > :not([data-note-tools])){filter:grayscale(1)}`;
+    document.head.append(css);
+    host.setAttribute('data-note-tools','');
+    const layout = document.createElement('style');
+    layout.textContent = `:host([data-docked]){display:flex;align-items:center;gap:7px}.mode{display:grid;place-items:center;width:30px;height:30px;padding:3px;border:1px solid #cbd5e1;border-radius:50%;background:#fff;position:fixed;right:calc(max(14px,env(safe-area-inset-right)) + 57px);bottom:calc(max(16px,env(safe-area-inset-bottom)) + 10px);z-index:2147483000}.mode svg{width:21px;height:21px}:host([data-docked]) .mode{position:static}.mode[aria-pressed=true] svg{filter:grayscale(1)}`;
+    ui.append(layout);
+    const mode = document.createElement('button');
+    mode.type='button';mode.className='mode';mode.setAttribute('aria-label','نمایش سیاه‌وسفید فرم‌های پروتوتایپ');
+    mode.append(el('.palette svg').cloneNode(true));el('.fab').after(mode);
+    const apply = value => {
+      const mono = value !== 'color';document.documentElement.toggleAttribute('data-prototype-mono',mono);
+      mode.setAttribute('aria-pressed',String(mono));mode.title=mono?'تغییر به نمایش رنگی':'تغییر به نمایش سیاه‌وسفید';
+    };
+    let initial;try{initial=localStorage.getItem(key)}catch{}apply(initial);
+    mode.onclick=()=>{const value=mode.getAttribute('aria-pressed')==='true'?'color':'mono';apply(value);try{localStorage.setItem(key,value)}catch{}};
+    window.addEventListener('storage',event=>{if(event.key===key||event.key===null)apply(event.newValue)});
+  }
   function position(){
     const target = outer() || (sidebar?.getClientRects().length && !document.querySelector('#modal:not(.hidden)') ? sidebar : document.body);
     if (target !== host.parentNode) target.append(host);

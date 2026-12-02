@@ -4,8 +4,7 @@
   const accessKey = 'housing-demo-access-v182';
   const restrictedPages = new Set(['erd.html', 'acceptance.html', 'fields.html']);
   const limitedIndexPages = new Set([
-    'developer-analysis.html', 'project-analysis.html', 'prototype.html',
-    'forms.html', 'quick-test.html', 'bpmn.html'
+    'prototype.html', 'forms.html', 'quick-test.html', 'bpmn.html'
   ]);
   function targetPage(link) {
     return new URL(link.getAttribute('href'), location.href).pathname.split('/').pop();
@@ -20,8 +19,10 @@
     }
     document.querySelectorAll('.landing-tab-list a.project-link').forEach(function (link) {
       const locked = access !== 'full' && restrictedPages.has(targetPage(link));
-      link.hidden = false;
-      link.style.removeProperty('display');
+      const hide = access === 'limited' && !limitedIndexPages.has(targetPage(link));
+      link.hidden = hide;
+      if (hide) link.style.setProperty('display', 'none', 'important');
+      else link.style.removeProperty('display');
       link.classList.toggle('access-locked', locked);
       if (locked) {
         link.setAttribute('aria-disabled', 'true');
@@ -52,7 +53,7 @@
     if (host && !host.querySelector('footer.project-credit')) {
       const footer = document.createElement('footer');
       footer.className = 'project-credit';
-      footer.innerHTML = '<div dir="ltr" lang="en">Powered by Alireza Mokhtari | © 2026</div><div class="release-line" dir="rtl">آخرین به‌روزرسانی: نسخهٔ ۴۱۲ · <bdi dir="ltr">۱۴۰۵/۰۹/۰۹</bdi></div>';
+      footer.innerHTML = '<div dir="ltr" lang="en">Powered by Alireza Mokhtari | © 2026</div><div class="release-line" dir="rtl">آخرین به‌روزرسانی: نسخهٔ ۴۲۰ · <bdi dir="ltr">۱۴۰۵/۰۹/۱۱</bdi></div>';
       host.append(footer);
     }
   }
