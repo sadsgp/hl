@@ -60,7 +60,7 @@ function profileAndDetails(r){
  html+='</div><div class="sp"></div><h3>اطلاعات مالی و توان بازپرداخت اقساط تسهیلات</h3><div class="note">مبالغ به <b>تومان</b> است؛ درآمد یا قسطِ نداشته را صفر وارد کنید. اطلاعات اظهاری است، نه استعلام مالی.</div><div class="sp"></div><div class="grid">';
  for(const field of financialFields){const value=d[field.key]??'';html+='<div><label for="detail-'+field.key+'">'+field.label+' (تومان)'+(editable?' <span class="required-star" style="color:#dc2626">*</span>':'')+'</label><input '+(!editable?'readonly':'id="detail-'+field.key+'" inputmode="numeric" maxlength="19" oninput="updateApplicationDetail(\''+field.key+'\',this)" onblur="formatMoneyInput(this)"')+' value="'+esc(value!==''?persianDigits(Number(value).toLocaleString('en-US')):(editable?'':'ثبت نشده'))+'" placeholder="مثلاً ۲۵٬۰۰۰٬۰۰۰"></div>'}
  html+='</div><div class="sp"></div><h3>ارزیابی و ملاحظات سرپرست اداری</h3><div class="note">ارزیابی توان تامین اولیه و پرداخت اقساط متقاضی توسط سرپرست اداری وارد می‌شود. مقیاس نمره عملکرد را همراه با میانگین بنویسید (مثلاً ۸۵ از ۱۰۰).</div><div class="sp"></div><div class="grid">';
- for(const field of assessmentFields){const value=d[field.key]??'';html+='<div><label for="detail-'+field.key+'">'+field.label+(editable&&field.key!=='remarks'?' <span class="required-star" style="color:#dc2626">*</span>':'')+'</label>';if(field.key==='averageMonthlyPerformance'){html+='<input type="text" style="width:100%;max-width:100%;box-sizing:border-box" placeholder="مثلاً ۸۵ از ۱۰۰" '+(editable?'id="detail-'+field.key+'" maxlength="50" oninput="updateApplicationDetail(\''+field.key+'\',this)"':'readonly')+' value="'+esc(value||(editable?'':'ثبت نشده'))+'">';}else{html+='<textarea '+(editable?'id="detail-'+field.key+'" maxlength="2000" oninput="updateApplicationDetail(\''+field.key+'\',this)"':'readonly disabled')+'>'+esc(value||(editable?'':'ثبت نشده'))+'</textarea>';}html+='</div>'}
+ for(const field of assessmentFields){const value=d[field.key]??'';html+='<div><label for="detail-'+field.key+'">'+field.label+(editable&&field.key!=='remarks'?' <span class="required-star" style="color:#dc2626">*</span>':'')+'</label>';if(field.key==='averageMonthlyPerformance'){html+='<input type="text" style="width:100%;max-width:100%;box-sizing:border-box" placeholder="مثلاً ۸۵" '+(editable?'inputmode="numeric" id="detail-'+field.key+'" maxlength="50" oninput="updateApplicationDetail(\''+field.key+'\',this)"':'readonly')+' value="'+esc(value||(editable?'':'ثبت نشده'))+'">';}else{html+='<textarea '+(editable?'id="detail-'+field.key+'" maxlength="2000" oninput="updateApplicationDetail(\''+field.key+'\',this)"':'readonly disabled')+'>'+esc(value||(editable?'':'ثبت نشده'))+'</textarea>';}html+='</div>'}
  html+='</div><div class="sp"></div>';
  if(editable)html+='<div class="note">پس از تکمیل همه اطلاعات، حتماً دکمه «اجرای استعلام‌ها» را بزنید. فیلدهای ستاره‌دار برای ارسال الزامی‌اند؛ پیش‌نویس ناقص ذخیره می‌شود. سابقه اظهاری، نتیجه استعلام را تغییر نمی‌دهد.</div><div class="sp"></div>';
  return ['draft','unknown'].includes(r.state)?html:collapsibleRequestDetails(html);
@@ -71,7 +71,7 @@ function fillRequestFromApplicant(r){
  const index=Object.keys(behkoFixtures).indexOf(r.person.id);
  if(index<0)return;
  const salary=[35000000,28000000,42000000,32000000,38000000,45000000,46000000][index];
- r.applicationDetails={registryOwnership:registryStatuses[0],residenceType:'استیجاری با پرداخت اجاره',currentLocation:(r.person.scope==='qeshm'?'قشم':r.person.scope==='hq'?'اصفهان':'تهران')+'، نشانی نمونهٔ متقاضی '+r.person.name,residenceDuration:(index+1)+' سال',familyOwnership:'خیر',previousGroupHousing:r.person.loan?'بله':'خیر',averageMonthlySalary:String(salary),otherIncome:String(index*1000000),maximumDownPayment:String(500000000+index*100000000),currentInstallments:String(index*2000000),housingRepaymentCapacity:String(Math.floor(salary*0.35)),adminPaymentAssessment:'ارزیابی نمونه: توان تأمین آورده اولیه و پرداخت اقساط نیازمند بازبینی سرپرست است.',averageMonthlyPerformance:String(80+index*2)+' از ۱۰۰',remarks:'اطلاعات ساختگی برای نمایش پروتوتایپ؛ پیش از ثبت، توسط سرپرست بازبینی شود.'};
+ r.applicationDetails={registryOwnership:registryStatuses[0],residenceType:'استیجاری با پرداخت اجاره',currentLocation:(r.person.scope==='qeshm'?'قشم':r.person.scope==='hq'?'اصفهان':'تهران')+'، نشانی نمونهٔ متقاضی '+r.person.name,residenceDuration:(index+1)+' سال',familyOwnership:'خیر',previousGroupHousing:r.person.loan?'بله':'خیر',averageMonthlySalary:String(salary),otherIncome:String(index*1000000),maximumDownPayment:String(500000000+index*100000000),currentInstallments:String(index*2000000),housingRepaymentCapacity:String(Math.floor(salary*0.35)),adminPaymentAssessment:'ارزیابی نمونه: توان تأمین آورده اولیه و پرداخت اقساط نیازمند بازبینی سرپرست است.',averageMonthlyPerformance:String(80+index*2),remarks:'اطلاعات ساختگی برای نمایش پروتوتایپ؛ پیش از ثبت، توسط سرپرست بازبینی شود.'};
  delete r.familyOwnershipDecision;delete r.previousHousingDecision;r.previousHousingConfirmed=false;
  r.checked=false;r.eligible=false;delete r.checkedAt;
 }
@@ -82,6 +82,18 @@ function toggleRequestAutoFill(enabled){
  if(enabled&&current.person){fillRequestFromApplicant(current);current.state='draft';}
  renderForm();
 }
+// Capture input before inline form handlers copy it into the request.
+const numericControl = 'input[inputmode="numeric"]:not([readonly]):not([disabled])';
+document.addEventListener('beforeinput', e => {
+ if(e.target.matches?.(numericControl) && e.inputType==='insertText' && e.data && /[^0-9۰-۹٠-٩]/.test(e.data)) e.preventDefault();
+},true);
+document.addEventListener('input', e => {
+ const el=e.target;if(!el.matches?.(numericControl))return;
+ const digits=s=>s.replace(/[^0-9۰-۹٠-٩]/g,'');
+ const clean=digits(el.value);if(clean===el.value)return;
+ const pos=digits(el.value.slice(0,el.selectionStart??el.value.length)).length;
+ el.value=clean;el.setSelectionRange(pos,pos);
+},true);
 function normalizeMoney(value){return String(value).replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c)).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[,٬\s]/g,'')}
 function updateApplicationDetail(key,input){
  if(ROLE!=='admin'||!['draft','unknown','awaiting_admin_correction'].includes(current.state))return;

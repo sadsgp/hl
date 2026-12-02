@@ -53,7 +53,7 @@
     if (host && !host.querySelector('footer.project-credit')) {
       const footer = document.createElement('footer');
       footer.className = 'project-credit';
-      footer.innerHTML = '<div dir="ltr" lang="en">Powered by Alireza Mokhtari | © 2026</div><div class="release-line" dir="rtl">آخرین به‌روزرسانی: نسخهٔ ۴۲۰ · <bdi dir="ltr">۱۴۰۵/۰۹/۱۱</bdi></div>';
+      footer.innerHTML = '<div dir="ltr" lang="en">Powered by Alireza Mokhtari | © 2026</div><div class="release-line" dir="rtl">آخرین به‌روزرسانی: نسخهٔ ۴۲۱ · <bdi dir="ltr">۱۴۰۵/۰۹/۱۱</bdi></div>';
       host.append(footer);
     }
   }
